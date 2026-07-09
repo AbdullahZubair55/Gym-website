@@ -1,0 +1,188 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@import "@fontsource/anton/400.css";
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/700.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Anton", "Impact", sans-serif;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-warn: var(--warn);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-bone: var(--bone);
+  --color-ink: var(--ink);
+}
+
+:root {
+  --radius: 0.25rem;
+
+  /* Brand */
+  --ink: oklch(0.15 0.01 260);
+  --bone: oklch(0.96 0.02 90);
+
+  --background: oklch(0.14 0.008 260); /* ink */
+  --foreground: oklch(0.96 0.02 90);   /* bone */
+
+  --card: oklch(0.19 0.01 260);
+  --card-foreground: oklch(0.96 0.02 90);
+  --popover: oklch(0.19 0.01 260);
+  --popover-foreground: oklch(0.96 0.02 90);
+
+  /* acid lime */
+  --primary: oklch(0.92 0.24 125);
+  --primary-foreground: oklch(0.15 0.01 260);
+
+  /* electric blue */
+  --secondary: oklch(0.62 0.25 265);
+  --secondary-foreground: oklch(0.98 0 0);
+
+  /* hot magenta */
+  --accent: oklch(0.68 0.28 5);
+  --accent-foreground: oklch(0.98 0 0);
+
+  --muted: oklch(0.24 0.01 260);
+  --muted-foreground: oklch(0.72 0.02 260);
+
+  --warn: oklch(0.82 0.18 75);
+
+  --destructive: oklch(0.65 0.25 25);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --border: oklch(0.28 0.01 260);
+  --input: oklch(0.24 0.01 260);
+  --ring: oklch(0.92 0.24 125);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+@utility mono {
+  font-family: var(--font-mono);
+}
+
+@utility tape {
+  position: relative;
+  display: inline-block;
+}
+@utility tape-lime {
+  &::before {
+    content: "";
+    position: absolute;
+    left: -0.15em;
+    right: -0.15em;
+    bottom: 0.05em;
+    height: 0.45em;
+    background: var(--color-primary);
+    z-index: -1;
+    transform: skewX(-6deg);
+  }
+}
+@utility tape-magenta {
+  &::before {
+    content: "";
+    position: absolute;
+    left: -0.15em;
+    right: -0.15em;
+    bottom: 0.05em;
+    height: 0.45em;
+    background: var(--color-accent);
+    z-index: -1;
+    transform: skewX(-6deg);
+  }
+}
+
+@utility grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/></svg>");
+  }
+}
+
+@utility brut-card {
+  background: var(--color-card);
+  border: 2px solid var(--color-foreground);
+  box-shadow: 6px 6px 0 0 var(--color-foreground);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+@utility brut-card-hover {
+  &:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 0 var(--color-primary);
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@utility animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@utility animate-fade-up {
+  animation: fade-up 0.6s ease-out both;
+}
